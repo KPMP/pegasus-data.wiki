@@ -101,9 +101,43 @@ This queries the Knowledge Environment to determine the overall structure of cel
 ## geneExpressionSummary(dataType: String, geneSymbol: String, cellType: String, tissueType: String) : [GeneExpressionSummary]
 **INPUT**
 
+dataType and tissueType are required, and one of geneSymbol or cellType.
+
+dataType: REQUIRED (ex: single-cell, single-nuc, etc)
+geneSymbol :OPTIONAL
+cellType : OPTIONAL
+tissueType: REQUIRED (ex: ckd, aki, etc)
+
 **OUTPUT**
 
+Returns 0 or more:
+
+`type GeneExpressionSummary {
+    id: ID
+    tissueType: String
+    gene: String
+    pVal: Float
+    pValAdj: Float
+    foldChange: Float
+    pct1: Float
+    pct2: Float
+    avgExp: Float
+    cluster: String
+    clusterName: String
+    dataType: String
+    cellCount: Int
+}`
+
 **DESCRIPTION**
+
+When the user provides a gene symbol, data type and tissue type it returns the gene expression information for that gene, tissue type, data type provided. This is currently used on the Explorer visualization page to populate the table for single-cell and single-nuc data.
+
+When the user provides a cell type, data type and tissue type it returns a list of responses for each gene for the given cell type, tissue type and data type. This is currently used on the Explorer differential expression page that you can see when selecting a cell type.
+
+**Method in Query.java**
+
+`public List<? extends GeneExpressionSummary> geneExpressionSummary(String dataType, String geneSymbol,
+			String cellType, String tissueType) throws IOException`
 
 ## getClusterHieararchies(cellType: String!): [ClusterHierarchy]
 **INPUT**

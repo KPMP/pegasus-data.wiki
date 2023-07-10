@@ -17,13 +17,15 @@ Queries MyGene.info for the string provided to look for gene symbols or gene ali
 
 **NOTES**
 
-**Are we actually using this? When I search in pegasus-web, I am not seeing this used. How is it different than autocomplete?**
+**THIS IS UNUSED...WE HAVE A TICKET TO REMOVE**
 
 ## autocomplete(searchTerm: String): [AutoCompleteResult]
 **INPUT**
+
 Takes in a string that is a full or partial gene symbol
 
 **OUTPUT**
+
 0 or more
 `type AutoCompleteResult {
   value: String
@@ -34,6 +36,7 @@ Takes in a string that is a full or partial gene symbol
 }`
 
 **DESCRIPTION**
+
 Queries the following:
 * MyGene.info for the string provided to look for gene symbols or gene aliases that contain the provided string. 
 * Cell types in the knowledge environment containing the provided string
@@ -43,12 +46,57 @@ Queries the following:
 
 Converts the results into a common class so the front-end can interpret the results from either gene or cell type.
 
+**Method in Query.java**
+
+`public List<AutocompleteResult> autocomplete(String searchTerm) throws IOException, Exception `
+
 ## cellTypeHierarchy: CellTypeHierarchy
 **INPUT**
 
+-None-
+
 **OUTPUT**
 
+Returns 1:
+
+> `type CellTypeHierarchy {
+>   cellTypeRegions: [CellTypeStructureRegion]
+> }
+
+> type CellTypeStructureRegion {
+>   cellTypeSubregions: [CellTypeStructureSubregion]
+>   regionName: String
+> }
+
+> type CellTypeStructureSubregion {
+>   cellTypes: [CellType]
+>   subregionName: String
+> }
+
+> type CellType {
+> 	cellType: String
+> }`
+
+Example:
+> `{
+>     cellTypeRegions: [
+>       regionName: "Glomerulus / Renal Corpuscle",
+>       cellTypeSubregions: [
+>         subregionName: "Glomerular Parietal Epithelium",
+>         cellTypes: [
+>           cellType: "Parietal Epithelial Cell"
+>         ], 
+>       ],
+>     ]
+> }`
+
 **DESCRIPTION**
+
+This queries the Knowledge Environment to determine the overall structure of cell types within the Kidney. It is currently used on the Explorer home page on the tissue structure diagram at the bottom of the page.
+
+**Method in Query.java**
+
+`public CellTypeHierarchy getCellTypeHierarchy() throws IOException`
 
 ## geneExpressionSummary(dataType: String, geneSymbol: String, cellType: String, tissueType: String) : [GeneExpressionSummary]
 **INPUT**

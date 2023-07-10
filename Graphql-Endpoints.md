@@ -21,11 +21,27 @@ Queries MyGene.info for the string provided to look for gene symbols or gene ali
 
 ## autocomplete(searchTerm: String): [AutoCompleteResult]
 **INPUT**
+Takes in a string that is a full or partial gene symbol
 
 **OUTPUT**
+0 or more
+`type AutoCompleteResult {
+  value: String
+  name: String
+  type: String
+  id: ID
+  aliases: [String]
+}`
 
 **DESCRIPTION**
+Queries the following:
+* MyGene.info for the string provided to look for gene symbols or gene aliases that contain the provided string. 
+* Cell types in the knowledge environment containing the provided string
+* Cell type synonyms containing the provided string
+* Cell type structure regions containing the provided string
+* Cell type structure subregions containing the provided string
 
+Converts the results into a common class so the front-end can interpret the results from either gene or cell type.
 
 ## cellTypeHierarchy: CellTypeHierarchy
 **INPUT**

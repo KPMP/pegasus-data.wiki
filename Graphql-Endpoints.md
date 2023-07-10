@@ -146,12 +146,16 @@ When the user provides a cell type, data type and tissue type it returns a list 
 
 **DESCRIPTION**
 
+**Method in Query.java**
+
 ## getUmapPlotData(dataType: String!, geneSymbol: String!, tissueType: String): PlotData
 **INPUT**
 
 **OUTPUT**
 
 **DESCRIPTION**
+
+**Method in Query.java**
 
 ## dataTypesForConcept(geneSymbol: String, clusterName: String): [String]
 **INPUT**
@@ -160,12 +164,16 @@ When the user provides a cell type, data type and tissue type it returns a list 
 
 **DESCRIPTION**
 
+**Method in Query.java**
+
 ## getGeneDatasetInformation(geneSymbol: String): [GeneDatasetInformation]
 **INPUT**
 
 **OUTPUT**
 
 **DESCRIPTION**
+
+**Method in Query.java**
 
 ## getRTGeneExpressionByTissue(comparisonType: String, geneSymbol: String): RTGeneExpressionByTissue
 **INPUT**
@@ -174,12 +182,16 @@ When the user provides a cell type, data type and tissue type it returns a list 
 
 **DESCRIPTION**
 
+**Method in Query.java**
+
 ## getRTGeneExpressionByStructure(structure: String): [RTGeneExpression]
 **INPUT**
 
 **OUTPUT**
 
 **DESCRIPTION**
+
+**Method in Query.java**
 
 ## getSummaryData: [GeneDatasetInformation]
 **INPUT**
@@ -188,12 +200,16 @@ When the user provides a cell type, data type and tissue type it returns a list 
 
 **DESCRIPTION**
 
+**Method in Query.java**
+
 ## getDataTypeInformationByParticipant(redcapId: String!): ParticipantDataTypeSummary
 **INPUT**
 
 **OUTPUT**
 
 **DESCRIPTION**
+
+**Method in Query.java**
 
 ## participantSummaryDataset(redcapId: String): ParticipantSummaryDataset 
 **INPUT**
@@ -202,12 +218,16 @@ When the user provides a cell type, data type and tissue type it returns a list 
 
 **DESCRIPTION**
 
+**Method in Query.java**
+
 ## participantClinicalDataset(redcapId: String): ParticipantSummaryDataset
 **INPUT**
 
 **OUTPUT**
 
 **DESCRIPTION**
+
+**Method in Query.java**
 
 ## getTissueTypeSummaryData: [ParticipantTissueTypeSummary]
 **INPUT**
@@ -216,9 +236,14 @@ When the user provides a cell type, data type and tissue type it returns a list 
 
 **DESCRIPTION**
 
+**Method in Query.java**
+
 ## getAtlasSummaryRows: AtlasRepoSummaryResult
 **INPUT**
 
 **OUTPUT**
 
 **DESCRIPTION**
+
+**Method in Query.java**
+

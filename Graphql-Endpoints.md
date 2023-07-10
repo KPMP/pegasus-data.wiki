@@ -15,6 +15,9 @@ Takes in a string that is a full or partial gene symbol
 **DESCRIPTION**
 Queries MyGene.info for the string provided to look for gene symbols or gene aliases that contain the provided string. Returns 10 results.
 
+**NOTES**
+**Are we actually using this? When I search in pegasus-web, I am not seeing this used. How is it different than autocomplete? **
+
 ## autocomplete(searchTerm: String): [AutoCompleteResult]
 **INPUT**
 

@@ -101,12 +101,12 @@ This queries the Knowledge Environment to determine the overall structure of cel
 ## geneExpressionSummary(dataType: String, geneSymbol: String, cellType: String, tissueType: String) : [GeneExpressionSummary]
 **INPUT**
 
-dataType and tissueType are required, and one of geneSymbol or cellType.
+This endpoint is overloaded, and thus all of these values are optional. See description to explain what is returned based on what is provided.
 
-dataType: REQUIRED (ex: single-cell, single-nuc, etc)
+dataType: OPTIONAL (ex: single-cell, single-nuc, etc)
 geneSymbol :OPTIONAL
 cellType : OPTIONAL
-tissueType: REQUIRED (ex: ckd, aki, etc)
+tissueType: OPTIONAL (ex: ckd, aki, etc)
 
 **OUTPUT**
 
@@ -130,7 +130,9 @@ Returns 0 or more:
 
 **DESCRIPTION**
 
-When the user provides a gene symbol, data type and tissue type it returns the gene expression information for that gene, tissue type, data type provided. This is currently used on the Explorer visualization page to populate the table for single-cell and single-nuc data.
+When the user provides a gene symbol, data type and tissue type it returns the gene expression information for that gene, tissue type, data type provided. This is currently used on the Explorer visualization page to populate the table for single-cell and single-nuc data. 
+
+If data type is not provided, we get the results for BOTH single-cell and single-nuc data. **NOTE** I do not know where this call is used.
 
 When the user provides a cell type, data type and tissue type it returns a list of responses for each gene for the given cell type, tissue type and data type. This is currently used on the Explorer differential expression page that you can see when selecting a cell type.
 

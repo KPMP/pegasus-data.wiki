@@ -1,10 +1,28 @@
 # Endpoints
 
-[[genes|#genes(symbol: String): [MyGeneInfoHit]]
+[genes](#genes)
+[autocomplete](autocomplete)
+[cellTypeHierarchy](cellTypeHierarchy)
+[geneExpressionSummary](geneExpressionSummary)
+[getClusterHieararchies](getClusterHieararchies)
+[getUmapPlotData](getUmapPlotData)
+[dataTypesForConcept](dataTypesForConcept)
+[getGeneDatasetInformation](getGeneDatasetInformation)
+[getRTGeneExpressionByTissue](getRTGeneExpressionByTissue)
+[getRTGeneExpressionByStructure](getRTGeneExpressionByStructure)
+[getSummaryData](getSummaryData)
+[getDataTypeInformationByParticipant](getDataTypeInformationByParticipant)
+[participantSummaryDataset](participantSummaryDataset)
+[participantClinicalDataset](participantClinicalDataset)
+[getTissueTypeSummaryData](getTissueTypeSummaryData)
+[getAtlasSummaryRows](getAtlasSummaryRows)
 
 ***
 
-## genes(symbol: String): [MyGeneInfoHit]
+## genes
+**ENDPOINT DEFINITION:**
+genes(symbol: String): [MyGeneInfoHit]
+
 **INPUT:** 
 Takes in a string that is a full or partial gene symbol
 
@@ -24,7 +42,10 @@ Queries MyGene.info for the string provided to look for gene symbols or gene ali
 
 **THIS IS UNUSED...WE HAVE A TICKET TO REMOVE**
 
-## autocomplete(searchTerm: String): [AutoCompleteResult]
+## autocomplete
+**ENDPOINT DEFINITION:**
+autocomplete(searchTerm: String): [AutoCompleteResult]
+
 **INPUT**
 
 Takes in a string that is a full or partial gene symbol
@@ -55,7 +76,10 @@ Converts the results into a common class so the front-end can interpret the resu
 
 `public List<AutocompleteResult> autocomplete(String searchTerm) throws IOException, Exception `
 
-## cellTypeHierarchy: CellTypeHierarchy
+## cellTypeHierarchy
+**ENDPOINT DEFINITION:**
+cellTypeHierarchy: CellTypeHierarchy
+
 **INPUT**
 
 -None-
@@ -103,7 +127,10 @@ This queries the Knowledge Environment to determine the overall structure of cel
 
 `public CellTypeHierarchy getCellTypeHierarchy() throws IOException`
 
-## geneExpressionSummary(dataType: String, geneSymbol: String, cellType: String, tissueType: String) : [GeneExpressionSummary]
+## geneExpressionSummary
+**ENDPOINT DEFINITION:**
+geneExpressionSummary(dataType: String, geneSymbol: String, cellType: String, tissueType: String) : [GeneExpressionSummary]
+
 **INPUT**
 
 This endpoint is overloaded, and thus all of these values are optional. See description to explain what is returned based on what is provided.
@@ -146,7 +173,10 @@ When the user provides a cell type, data type and tissue type it returns a list 
 `public List<? extends GeneExpressionSummary> geneExpressionSummary(String dataType, String geneSymbol,
 			String cellType, String tissueType) throws IOException`
 
-## getClusterHieararchies(cellType: String!): [ClusterHierarchy]
+## getClusterHieararchies
+**ENDPOINT DEFINITION:**
+getClusterHieararchies(cellType: String!): [ClusterHierarchy]
+
 **INPUT**
 
 **OUTPUT**
@@ -155,7 +185,10 @@ When the user provides a cell type, data type and tissue type it returns a list 
 
 **Method in Query.java**
 
-## getUmapPlotData(dataType: String!, geneSymbol: String!, tissueType: String): PlotData
+## getUmapPlotData
+**ENDPOINT DEFINITION:**
+getUmapPlotData(dataType: String!, geneSymbol: String!, tissueType: String): PlotData
+
 **INPUT**
 
 **OUTPUT**
@@ -164,7 +197,10 @@ When the user provides a cell type, data type and tissue type it returns a list 
 
 **Method in Query.java**
 
-## dataTypesForConcept(geneSymbol: String, clusterName: String): [String]
+## dataTypesForConcept
+**ENDPOINT DEFINITION:**
+dataTypesForConcept(geneSymbol: String, clusterName: String): [String]
+
 **INPUT**
 
 **OUTPUT**
@@ -173,7 +209,10 @@ When the user provides a cell type, data type and tissue type it returns a list 
 
 **Method in Query.java**
 
-## getGeneDatasetInformation(geneSymbol: String): [GeneDatasetInformation]
+## getGeneDatasetInformation
+**ENDPOINT DEFINITION:**
+getGeneDatasetInformation(geneSymbol: String): [GeneDatasetInformation]
+
 **INPUT**
 
 **OUTPUT**
@@ -182,7 +221,10 @@ When the user provides a cell type, data type and tissue type it returns a list 
 
 **Method in Query.java**
 
-## getRTGeneExpressionByTissue(comparisonType: String, geneSymbol: String): RTGeneExpressionByTissue
+## getRTGeneExpressionByTissue
+**ENDPOINT DEFINITION:**
+getRTGeneExpressionByTissue(comparisonType: String, geneSymbol: String): RTGeneExpressionByTissue
+
 **INPUT**
 
 **OUTPUT**
@@ -191,7 +233,10 @@ When the user provides a cell type, data type and tissue type it returns a list 
 
 **Method in Query.java**
 
-## getRTGeneExpressionByStructure(structure: String): [RTGeneExpression]
+## getRTGeneExpressionByStructure
+**ENDPOINT DEFINITION:**
+getRTGeneExpressionByStructure(structure: String): [RTGeneExpression]
+
 **INPUT**
 
 **OUTPUT**
@@ -200,7 +245,10 @@ When the user provides a cell type, data type and tissue type it returns a list 
 
 **Method in Query.java**
 
-## getSummaryData: [GeneDatasetInformation]
+## getSummaryData
+**ENDPOINT DEFINITION:**
+getSummaryData: [GeneDatasetInformation]
+
 **INPUT**
 
 **OUTPUT**
@@ -209,7 +257,10 @@ When the user provides a cell type, data type and tissue type it returns a list 
 
 **Method in Query.java**
 
-## getDataTypeInformationByParticipant(redcapId: String!): ParticipantDataTypeSummary
+## getDataTypeInformationByParticipant
+**ENDPOINT DEFINITION:**
+getDataTypeInformationByParticipant(redcapId: String!): ParticipantDataTypeSummary
+
 **INPUT**
 
 **OUTPUT**
@@ -218,7 +269,10 @@ When the user provides a cell type, data type and tissue type it returns a list 
 
 **Method in Query.java**
 
-## participantSummaryDataset(redcapId: String): ParticipantSummaryDataset 
+## participantSummaryDataset
+**ENDPOINT DEFINITION:**
+participantSummaryDataset(redcapId: String): ParticipantSummaryDataset 
+
 **INPUT**
 
 **OUTPUT**
@@ -227,7 +281,10 @@ When the user provides a cell type, data type and tissue type it returns a list 
 
 **Method in Query.java**
 
-## participantClinicalDataset(redcapId: String): ParticipantSummaryDataset
+## participantClinicalDataset
+**ENDPOINT DEFINITION:**
+participantClinicalDataset(redcapId: String): ParticipantSummaryDataset
+
 **INPUT**
 
 **OUTPUT**
@@ -236,7 +293,10 @@ When the user provides a cell type, data type and tissue type it returns a list 
 
 **Method in Query.java**
 
-## getTissueTypeSummaryData: [ParticipantTissueTypeSummary]
+## getTissueTypeSummaryData
+**ENDPOINT DEFINITION:**
+getTissueTypeSummaryData: [ParticipantTissueTypeSummary]
+
 **INPUT**
 
 **OUTPUT**
@@ -245,7 +305,10 @@ When the user provides a cell type, data type and tissue type it returns a list 
 
 **Method in Query.java**
 
-## getAtlasSummaryRows: AtlasRepoSummaryResult
+## getAtlasSummaryRows
+**ENDPOINT DEFINITION:**
+getAtlasSummaryRows: AtlasRepoSummaryResult
+
 **INPUT**
 
 **OUTPUT**

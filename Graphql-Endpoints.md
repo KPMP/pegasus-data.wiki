@@ -1,4 +1,9 @@
 # Endpoints
+
+[[genes|#genes(symbol: String): [MyGeneInfoHit]]
+
+***
+
 ## genes(symbol: String): [MyGeneInfoHit]
 **INPUT:** 
 Takes in a string that is a full or partial gene symbol

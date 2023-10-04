@@ -1,6 +1,5 @@
 # Endpoints
 
-* [genes](#genes)
 * [autocomplete](#autocomplete)
 * [cellTypeHierarchy](#celltypehierarchy)
 * [geneExpressionSummary](#geneexpressionsummary)
@@ -18,29 +17,6 @@
 * [getAtlasSummaryRows](#getatlassummaryrows)
 
 ***
-
-## genes
-**ENDPOINT DEFINITION:**
-genes(symbol: String): [MyGeneInfoHit]
-
-**INPUT:** 
-Takes in a string that is a full or partial gene symbol
-
-**OUTPUT:**
-`type MyGeneInfoHit {
-  id: ID
-  symbol: String
-  name: String
-  entrezgene: String
-  alias: [String]
-}`
-
-**DESCRIPTION**
-Queries MyGene.info for the string provided to look for gene symbols or gene aliases that contain the provided string. Returns 10 results.
-
-**NOTES**
-
-**THIS IS UNUSED...WE HAVE A TICKET TO REMOVE**
 
 ## autocomplete
 **ENDPOINT DEFINITION:**
@@ -75,6 +51,8 @@ Converts the results into a common class so the front-end can interpret the resu
 **Method in Query.java**
 
 `public List<AutocompleteResult> autocomplete(String searchTerm) throws IOException, Exception `
+
+***
 
 ## cellTypeHierarchy
 **ENDPOINT DEFINITION:**
@@ -127,6 +105,8 @@ This queries the Knowledge Environment to determine the overall structure of cel
 
 `public CellTypeHierarchy getCellTypeHierarchy() throws IOException`
 
+***
+
 ## geneExpressionSummary
 **ENDPOINT DEFINITION:**
 geneExpressionSummary(dataType: String, geneSymbol: String, cellType: String, tissueType: String) : [GeneExpressionSummary]
@@ -173,17 +153,43 @@ When the user provides a cell type, data type and tissue type it returns a list 
 `public List<? extends GeneExpressionSummary> geneExpressionSummary(String dataType, String geneSymbol,
 			String cellType, String tissueType) throws IOException`
 
+
+***
+
 ## getClusterHieararchies
 **ENDPOINT DEFINITION:**
+
 getClusterHieararchies(cellType: String!): [ClusterHierarchy]
 
 **INPUT**
 
+cellType: Required
+
 **OUTPUT**
+
+Returns a list of:
+`type ClusterHierarchy {
+	cellType: String
+	cellTypeId: Int
+	structureRegion: String
+	structureSubregion: String
+	clusterId: Int
+	clusterName: String
+	isSingleNucCluster: String
+	isSingleCellCluster: String
+        isRegionalTranscriptomics: String
+        cellTypeOrder: Float
+}`
 
 **DESCRIPTION**
 
+Builds up the cluster hierarchies that we use in Explorer on the cluster summary page. We gather the set of clusters and determine whether they belong in Single Cell, Single Nuc or Regional Transcriptomics via a view built on top of views.
+
 **Method in Query.java**
+
+`public CellTypeHierarchy getCellTypeHierarchy() throws IOException `
+
+***
 
 ## getUmapPlotData
 **ENDPOINT DEFINITION:**

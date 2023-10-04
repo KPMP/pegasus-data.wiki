@@ -24,18 +24,21 @@ autocomplete(searchTerm: String): [AutoCompleteResult]
 
 **INPUT**
 
-Takes in a string that is a full or partial gene symbol
+* searchTerm: REQUIRED (even though it is not marked as such, you will get 0 results if you send a blank string. String is expected to be a partial or full gene symbol OR a cell type, partial or full)
+* Takes in a string that is a full or partial gene symbol
 
 **OUTPUT**
 
 0 or more
-`type AutoCompleteResult {
+```
+type AutoCompleteResult {
   value: String
   name: String
   type: String
   id: ID
   aliases: [String]
-}`
+}
+```
 
 **DESCRIPTION**
 
@@ -56,6 +59,7 @@ Converts the results into a common class so the front-end can interpret the resu
 
 ## cellTypeHierarchy
 **ENDPOINT DEFINITION:**
+
 cellTypeHierarchy: CellTypeHierarchy
 
 **INPUT**
@@ -65,37 +69,40 @@ cellTypeHierarchy: CellTypeHierarchy
 **OUTPUT**
 
 Returns 1:
+```
+ type CellTypeHierarchy {
+   cellTypeRegions: [CellTypeStructureRegion]
+ }
 
-> `type CellTypeHierarchy {
->   cellTypeRegions: [CellTypeStructureRegion]
-> }
+ type CellTypeStructureRegion {
+   cellTypeSubregions: [CellTypeStructureSubregion]
+   regionName: String
+ }
 
-> type CellTypeStructureRegion {
->   cellTypeSubregions: [CellTypeStructureSubregion]
->   regionName: String
-> }
+ type CellTypeStructureSubregion {
+   cellTypes: [CellType]
+   subregionName: String
+ }
 
-> type CellTypeStructureSubregion {
->   cellTypes: [CellType]
->   subregionName: String
-> }
-
-> type CellType {
-> 	cellType: String
-> }`
+ type CellType {
+ 	cellType: String
+ }
+```
 
 Example:
-> `{
->     cellTypeRegions: [
->       regionName: "Glomerulus / Renal Corpuscle",
->       cellTypeSubregions: [
->         subregionName: "Glomerular Parietal Epithelium",
->         cellTypes: [
->           cellType: "Parietal Epithelial Cell"
->         ], 
->       ],
->     ]
-> }`
+```
+{
+   cellTypeRegions: [
+     regionName: "Glomerulus / Renal Corpuscle",
+     cellTypeSubregions: [
+       subregionName: "Glomerular Parietal Epithelium", 
+       cellTypes: [
+         cellType: "Parietal Epithelial Cell"
+       ], 
+     ],
+   ]
+}
+```
 
 **DESCRIPTION**
 
@@ -109,22 +116,23 @@ This queries the Knowledge Environment to determine the overall structure of cel
 
 ## geneExpressionSummary
 **ENDPOINT DEFINITION:**
-geneExpressionSummary(dataType: String, geneSymbol: String, cellType: String, tissueType: String) : [GeneExpressionSummary]
+
+`geneExpressionSummary(dataType: String, geneSymbol: String, cellType: String, tissueType: String) : [GeneExpressionSummary]`
 
 **INPUT**
 
 This endpoint is overloaded, and thus all of these values are optional. See description to explain what is returned based on what is provided.
 
-dataType: OPTIONAL (ex: single-cell, single-nuc, etc)
-geneSymbol :OPTIONAL
-cellType : OPTIONAL
-tissueType: OPTIONAL (ex: ckd, aki, etc)
+* dataType: OPTIONAL (ex: single-cell, single-nuc, etc)
+* geneSymbol :OPTIONAL
+* cellType : OPTIONAL
+* tissueType: OPTIONAL (ex: ckd, aki, etc)
 
 **OUTPUT**
 
 Returns 0 or more:
-
-`type GeneExpressionSummary {
+```
+type GeneExpressionSummary {
     id: ID
     tissueType: String
     gene: String
@@ -138,7 +146,8 @@ Returns 0 or more:
     clusterName: String
     dataType: String
     cellCount: Int
-}`
+}
+```
 
 **DESCRIPTION**
 
@@ -163,12 +172,13 @@ getClusterHieararchies(cellType: String!): [ClusterHierarchy]
 
 **INPUT**
 
-cellType: Required
+* cellType: REQUIRED
 
 **OUTPUT**
 
 Returns a list of:
-`type ClusterHierarchy {
+```
+type ClusterHierarchy {
 	cellType: String
 	cellTypeId: Int
 	structureRegion: String
@@ -179,7 +189,8 @@ Returns a list of:
 	isSingleCellCluster: String
         isRegionalTranscriptomics: String
         cellTypeOrder: Float
-}`
+}
+```
 
 **DESCRIPTION**
 
@@ -193,11 +204,37 @@ Builds up the cluster hierarchies that we use in Explorer on the cluster summary
 
 ## getUmapPlotData
 **ENDPOINT DEFINITION:**
+
 getUmapPlotData(dataType: String!, geneSymbol: String!, tissueType: String): PlotData
 
 **INPUT**
 
+* dataType:   REQUIRED (ex: single-cell, single-nuc, etc)
+* geneSymbol: REQUIRED
+* tissueType: OPTIONAL (ex: ckd, aki, etc)
+
 **OUTPUT**
+```
+type PlotData {
+   referenceData: [ReferenceCluster] 	
+   featureData: [FeatureData]
+}
+
+type ReferenceCluster {
+   xValues: [Float]
+   yValues: [Float]
+   color: String
+   clusterName: String
+   clusterAbbreviation: String
+}
+
+type FeatureData {
+   xValues: [Float]
+   yValues: [Float]
+   expression: [Float]
+   hoverDisplay: [String]
+}
+```
 
 **DESCRIPTION**
 

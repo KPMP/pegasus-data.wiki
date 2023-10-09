@@ -238,6 +238,8 @@ type FeatureData {
 
 **DESCRIPTION**
 
+The method will get the 
+
 **Method in Query.java**
 
 ## dataTypesForConcept

@@ -242,6 +242,8 @@ The method will get the
 
 **Method in Query.java**
 
+***
+
 ## dataTypesForConcept
 **ENDPOINT DEFINITION:**
 dataTypesForConcept(geneSymbol: String, clusterName: String): [String]
@@ -266,17 +268,54 @@ getGeneDatasetInformation(geneSymbol: String): [GeneDatasetInformation]
 
 **Method in Query.java**
 
+***
+
 ## getRTGeneExpressionByTissue
 **ENDPOINT DEFINITION:**
+
 getRTGeneExpressionByTissue(comparisonType: String, geneSymbol: String): RTGeneExpressionByTissue
 
 **INPUT**
 
+* comparisonType: OPTIONAL (options are "all_segments" or "glom_tub". If not provided or does not match, method returns null)
+* geneSymbol: OPTIONAL (if empty or not found, no results will be returned)
+
 **OUTPUT**
+
+```
+type RTGeneExpressionByTissue {
+    all: [RTGeneExpression]
+    hrt: [RTGeneExpression]
+    ckd: [RTGeneExpression]
+    dmr: [RTGeneExpression]
+    aki: [RTGeneExpression]
+}
+
+type RTGeneExpression {
+    id: ID
+    geneSymbol: String
+    segment: String
+    segmentName: String
+    foldChange: Float
+    pVal: Float
+    stdDev: Float
+    pValLog10: Float
+    tissueType: String
+    sampleCount: Int
+}
+```
 
 **DESCRIPTION**
 
+This endpoint is used for getting the necessary data for the Regional Proteomics data visualization across regions. 
+It takes in whether it is getting the data for the more fine-grained regions, or just the glom v tub visualization as well as which gene is measured. 
+We return a list of gene expression objects per disease type (aki, ckd, etc). These objects contain information on which segment they measure, as well as some additional statistics that are used to generate the graph on the regionalViz page for Regional Transcriptomics.
+
 **Method in Query.java**
+
+`public RTExpressionByTissueType getRTGeneExpressionByTissue(String comparisonType, String geneSymbol)`
+
+***
 
 ## getRTGeneExpressionByStructure
 **ENDPOINT DEFINITION:**

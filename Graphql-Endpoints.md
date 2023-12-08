@@ -1,7 +1,7 @@
 # Endpoints
 
 * [autocomplete](#autocomplete)
-* [getcellTypeHierarchy](#getcelltypehierarchy)
+* [getCellTypeHierarchy](#getcelltypehierarchy)
 * [geneExpressionSummary](#geneexpressionsummary)
 * [getClusterHieararchies](#getclusterhieararchies)
 * [getUmapPlotData](#getumapplotdata)

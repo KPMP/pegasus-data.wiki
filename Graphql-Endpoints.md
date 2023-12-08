@@ -1,7 +1,7 @@
 # Endpoints
 
 * [autocomplete](#autocomplete)
-* [cellTypeHierarchy](#celltypehierarchy)
+* [getcellTypeHierarchy](#getcelltypehierarchy)
 * [geneExpressionSummary](#geneexpressionsummary)
 * [getClusterHieararchies](#getclusterhieararchies)
 * [getUmapPlotData](#getumapplotdata)
@@ -57,10 +57,10 @@ Converts the results into a common class so the front-end can interpret the resu
 
 ***
 
-## cellTypeHierarchy
+## getCellTypeHierarchy
 **ENDPOINT DEFINITION:**
 
-cellTypeHierarchy: CellTypeHierarchy
+getCellTypeHierarchy: CellTypeHierarchy
 
 **INPUT**
 

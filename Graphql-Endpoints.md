@@ -343,15 +343,35 @@ getSummaryData: [GeneDatasetInformation]
 
 ## getDataTypeInformationByParticipant
 **ENDPOINT DEFINITION:**
+
 getDataTypeInformationByParticipant(redcapId: String!): ParticipantDataTypeSummary
 
 **INPUT**
 
+* redcapId: REQUIRED
+
 **OUTPUT**
+
+```
+type ParticipantDataTypeSummary {
+  spatialViewerDataTypes: [ParticipantDataTypeInformation]
+  explorerDataTypes: [ParticipantDataTypeInformation]
+}
+
+type ParticipantDataTypeInformation {
+  dataType: String
+  count: Long
+  isAggregatedData: Boolean
+}
+```
 
 **DESCRIPTION**
 
+Used in the Spatial Viewer Participant Report to fill in the "Counts By Experimental Strategy" section of the report.
+
 **Method in Query.java**
+
+public ParticipantDataTypeSummary getDataTypeInformationByParticipant(String redcapId) 
 
 ## participantSummaryDataset
 **ENDPOINT DEFINITION:**

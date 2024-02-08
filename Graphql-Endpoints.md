@@ -355,15 +355,31 @@ getDataTypeInformationByParticipant(redcapId: String!): ParticipantDataTypeSumma
 
 ## participantSummaryDataset
 **ENDPOINT DEFINITION:**
+
 participantSummaryDataset(redcapId: String): ParticipantSummaryDataset 
 
 **INPUT**
 
+* redcapId: REQUIRED (if empty or not found, empty result set returned)
+
 **OUTPUT**
+
+```
+type ParticipantSummaryDataset {
+  participantId: String
+  redcapId: String
+  tissueType: String
+  clinicalData: String
+}
+```
 
 **DESCRIPTION**
 
+Used on the Participant Report inside of Atlas Repository to fill in the Participant Summary section at the top of the report.
+
 **Method in Query.java**
+
+`public ParticipantSummaryDataset participantSummaryDataset(String redcap_id) throws Exception`
 
 ## participantClinicalDataset
 **ENDPOINT DEFINITION:**

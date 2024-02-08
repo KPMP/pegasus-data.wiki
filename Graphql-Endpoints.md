@@ -375,7 +375,7 @@ type ParticipantSummaryDataset {
 
 **DESCRIPTION**
 
-Used on the Participant Report inside of Atlas Repository to fill in the Participant Summary section at the top of the report.
+Used on the Participant Report inside of Atlas Repository and Atlas Spatial Viewer to fill in the Participant Summary section at the top of the report. 
 
 **Method in Query.java**
 

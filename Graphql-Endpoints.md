@@ -1,20 +1,25 @@
 # Endpoints
 
 * [autocomplete](#autocomplete)
-* [getCellTypeHierarchy](#getcelltypehierarchy)
+* [cellTypeHierarchy](#celltypehierarchy)
 * [geneExpressionSummary](#geneexpressionsummary)
 * [getClusterHieararchies](#getclusterhieararchies)
 * [getUmapPlotData](#getumapplotdata)
 * [dataTypesForConcept](#datatypesforconcept)
-* [getGeneDatasetInformation](#getgenedatasetinformation)
+* [getDataTypeSummaryInformation]
 * [getRTGeneExpressionByTissue](#getrtgeneexpressionbytissue)
+* [getRPGeneExpressionByTissue]
+* [getRPGeneExpressionByTissueAndProtein]
 * [getRTGeneExpressionByStructure](#getrtgeneexpressionbystructure)
+* [getRPGeneExpressionByStructure]
 * [getSummaryData](#getsummarydata)
 * [getDataTypeInformationByParticipant](#getdatatypeinformationbyparticipant)
+* [getRepoDataTypeInformationByParticipant](#getrepodatatypeinformationbyparticipant)
 * [participantSummaryDataset](#participantsummarydataset)
+* [getRepoDataTypeInformationByParticipant](#getrepodatatypeinformationbyparticipant)
 * [getTissueTypeSummaryData](#gettissuetypesummarydata)
 * [getAtlasSummaryRows](#getatlassummaryrows)
-* [getRepoDataTypeInformationByParticipant](#getrepodatatypeinformationbyparticipant)
+* [getAtlasMessages]
 
 ***
 
@@ -58,10 +63,10 @@ Converts the results into a common class so the front-end can interpret the resu
 
 ***
 
-## getCellTypeHierarchy
+## cellTypeHierarchy
 **ENDPOINT DEFINITION:**
 
-getCellTypeHierarchy: CellTypeHierarchy
+cellTypeHierarchy: CellTypeHierarchy
 
 **INPUT**
 
@@ -248,18 +253,6 @@ The method will get the
 ## dataTypesForConcept
 **ENDPOINT DEFINITION:**
 dataTypesForConcept(geneSymbol: String, clusterName: String): [String]
-
-**INPUT**
-
-**OUTPUT**
-
-**DESCRIPTION**
-
-**Method in Query.java**
-
-## getGeneDatasetInformation
-**ENDPOINT DEFINITION:**
-getGeneDatasetInformation(geneSymbol: String): [GeneDatasetInformation]
 
 **INPUT**
 
@@ -470,3 +463,18 @@ Used by the Participant Report in Spatial Viewer to give the results seen in the
 **Method in Query.java**
 
 public ParticipantDataTypeSummary getDataTypeInformationByParticipant(String redcapId) 
+
+***
+
+## getTotalParticipantFilesCount
+**ENDPOINT DEFINITION:**
+
+getTotalParticipantFilesCount(redcapId: String): ParticipantRepoDataTypeInformation
+
+**INPUT**
+
+**OUTPUT**
+
+**DESCRIPTION**
+
+**Method in Query.java**

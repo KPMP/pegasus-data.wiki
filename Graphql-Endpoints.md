@@ -384,11 +384,11 @@ public ParticipantDataTypeSummary getDataTypeInformationByParticipant(String red
 ## participantSummaryDataset
 **ENDPOINT DEFINITION:**
 
-participantSummaryDataset(redcapId: String): ParticipantSummaryDataset 
+participantSummaryDataset(redcapId: String!): ParticipantSummaryDataset 
 
 **INPUT**
 
-* redcapId: REQUIRED (if empty or not found, empty result set returned)
+* redcapId: REQUIRED
 
 **OUTPUT**
 
@@ -403,7 +403,7 @@ type ParticipantSummaryDataset {
 
 **DESCRIPTION**
 
-Used on the Participant Report inside of Atlas Repository and Atlas Spatial Viewer to fill in the Participant Summary section at the top of the report. 
+Used on the Participant Report inside of Atlas Repository and Atlas Spatial Viewer to fill in the Participant Summary section at the top of the report. Also used to get the clinical data for the Atlas Repository and Atlas Spatial Viewer Participant Report Clinical sections.
 
 **Method in Query.java**
 

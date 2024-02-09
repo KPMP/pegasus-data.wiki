@@ -469,12 +469,31 @@ public ParticipantDataTypeSummary getDataTypeInformationByParticipant(String red
 ## getTotalParticipantFilesCount
 **ENDPOINT DEFINITION:**
 
-getTotalParticipantFilesCount(redcapId: String): ParticipantRepoDataTypeInformation
+getTotalParticipantFilesCount(redcapId: String!): ParticipantRepoDataTypeInformation
 
 **INPUT**
 
+* redcapId: REQUIRED
+
 **OUTPUT**
+
+```
+type ParticipantRepoDataTypeInformation {
+  dataType: String
+  count: Long
+  linkInformation: AtlasRepoSummaryLinkInformation
+}
+
+type AtlasRepoSummaryLinkInformation {
+  linkType: String
+  linkValue: String
+}
+```
 
 **DESCRIPTION**
 
+Used on the Atlas Repository Participant Info page to get the total number of files in the Repository for this participant. It also includes link information to allow a user to click the number and filter to those files. Found on the top right of the Participant Report in Atlas Repository.
+
 **Method in Query.java**
+
+public ParticipantRepoDataTypeInformation getTotalParticipantFilesCount(String redcap_id) throws Exception {

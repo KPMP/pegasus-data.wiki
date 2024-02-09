@@ -15,11 +15,13 @@
 * [participantClinicalDataset](#participantclinicaldataset)
 * [getTissueTypeSummaryData](#gettissuetypesummarydata)
 * [getAtlasSummaryRows](#getatlassummaryrows)
+* [getRepoDataTypeInformationByParticipant](#getrepodatatypeinformationbyparticipant)
 
 ***
 
 ## autocomplete
 **ENDPOINT DEFINITION:**
+
 autocomplete(searchTerm: String): [AutoCompleteResult]
 
 **INPUT**
@@ -329,8 +331,11 @@ getRTGeneExpressionByStructure(structure: String): [RTGeneExpression]
 
 **Method in Query.java**
 
+***
+
 ## getSummaryData
 **ENDPOINT DEFINITION:**
+
 getSummaryData: [GeneDatasetInformation]
 
 **INPUT**
@@ -340,6 +345,8 @@ getSummaryData: [GeneDatasetInformation]
 **DESCRIPTION**
 
 **Method in Query.java**
+
+***
 
 ## getDataTypeInformationByParticipant
 **ENDPOINT DEFINITION:**
@@ -373,6 +380,8 @@ Used in the Spatial Viewer Participant Report to fill in the "Counts By Experime
 
 public ParticipantDataTypeSummary getDataTypeInformationByParticipant(String redcapId) 
 
+***
+
 ## participantSummaryDataset
 **ENDPOINT DEFINITION:**
 
@@ -401,8 +410,11 @@ Used on the Participant Report inside of Atlas Repository and Atlas Spatial View
 
 `public ParticipantSummaryDataset participantSummaryDataset(String redcap_id) throws Exception`
 
+***
+
 ## participantClinicalDataset
 **ENDPOINT DEFINITION:**
+
 participantClinicalDataset(redcapId: String): ParticipantSummaryDataset
 
 **INPUT**
@@ -413,8 +425,11 @@ participantClinicalDataset(redcapId: String): ParticipantSummaryDataset
 
 **Method in Query.java**
 
+***
+
 ## getTissueTypeSummaryData
 **ENDPOINT DEFINITION:**
+
 getTissueTypeSummaryData: [ParticipantTissueTypeSummary]
 
 **INPUT**
@@ -427,6 +442,7 @@ getTissueTypeSummaryData: [ParticipantTissueTypeSummary]
 
 ## getAtlasSummaryRows
 **ENDPOINT DEFINITION:**
+
 getAtlasSummaryRows: AtlasRepoSummaryResult
 
 **INPUT**
@@ -437,3 +453,36 @@ getAtlasSummaryRows: AtlasRepoSummaryResult
 
 **Method in Query.java**
 
+***
+
+## getRepoDataTypeInformationByParticipant
+**ENDPOINT DEFINITION:**
+
+getDataTypeInformationByParticipant(redcapId: String!): ParticipantDataTypeSummary
+
+**INPUT**
+
+ * redcapId: REQUIRED
+
+**OUTPUT**
+
+```
+type ParticipantDataTypeSummary {
+  spatialViewerDataTypes: [ParticipantDataTypeInformation]
+  explorerDataTypes: [ParticipantDataTypeInformation]
+}
+
+type ParticipantDataTypeInformation {
+  dataType: String
+  count: Long
+  isAggregatedData: Boolean
+}
+```
+
+**DESCRIPTION**
+
+Used by the Participant Report in Spatial Viewer to give the results seen in the 'Counts By Experimental Strategy' table. Gets the number of datasets (or files) for each data type (experiment type) for a given participant. It is split between Spatial Viewer data types and Explorer data types so that we can create the necessary links to the data in the front-end.
+
+**Method in Query.java**
+
+public ParticipantDataTypeSummary getDataTypeInformationByParticipant(String redcapId) 

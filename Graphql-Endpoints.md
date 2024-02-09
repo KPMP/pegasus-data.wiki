@@ -12,7 +12,6 @@
 * [getSummaryData](#getsummarydata)
 * [getDataTypeInformationByParticipant](#getdatatypeinformationbyparticipant)
 * [participantSummaryDataset](#participantsummarydataset)
-* [participantClinicalDataset](#participantclinicaldataset)
 * [getTissueTypeSummaryData](#gettissuetypesummarydata)
 * [getAtlasSummaryRows](#getatlassummaryrows)
 * [getRepoDataTypeInformationByParticipant](#getrepodatatypeinformationbyparticipant)
@@ -409,21 +408,6 @@ Used on the Participant Report inside of Atlas Repository and Atlas Spatial View
 **Method in Query.java**
 
 `public ParticipantSummaryDataset participantSummaryDataset(String redcap_id) throws Exception`
-
-***
-
-## participantClinicalDataset
-**ENDPOINT DEFINITION:**
-
-participantClinicalDataset(redcapId: String): ParticipantSummaryDataset
-
-**INPUT**
-
-**OUTPUT**
-
-**DESCRIPTION**
-
-**Method in Query.java**
 
 ***
 

@@ -16,7 +16,7 @@
 * [getDataTypeInformationByParticipant](#getdatatypeinformationbyparticipant)
 * [getRepoDataTypeInformationByParticipant](#getrepodatatypeinformationbyparticipant)
 * [participantSummaryDataset](#participantsummarydataset)
-* [getRepoDataTypeInformationByParticipant](#getrepodatatypeinformationbyparticipant)
+* [getTotalParticipantFilesCount](#gettotalparticipantfilescount)
 * [getTissueTypeSummaryData](#gettissuetypesummarydata)
 * [getAtlasSummaryRows](#getatlassummaryrows)
 * [getAtlasMessages]

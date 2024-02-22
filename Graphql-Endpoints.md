@@ -1,10 +1,10 @@
 # Endpoints
 
-* [autocomplete](#autocomplete)
-* [cellTypeHierarchy](#celltypehierarchy)
-* [geneExpressionSummary](#geneexpressionsummary)
-* [getClusterHieararchies](#getclusterhieararchies)
-* [getUmapPlotData](#getumapplotdata)
+* [autocomplete](#autocomplete)  (Used for the gene and cell type searches)
+* [cellTypeHierarchy](#celltypehierarchy) (returns results for the Cell structure on Explorer home page)
+* [geneExpressionSummary](#geneexpressionsummary) (with gene symbol, gives table on sc/sn viz page, with cell type, gives diffex results)
+* [getClusterHieararchies](#getclusterhieararchies) (used to build up the cell type summary page results)
+* [getUmapPlotData](#getumapplotdata) 
 * [dataTypesForConcept](#datatypesforconcept)
 * [getDataTypeSummaryInformation]
 * [getRTGeneExpressionByTissue](#getrtgeneexpressionbytissue)
@@ -200,7 +200,7 @@ type ClusterHierarchy {
 
 **DESCRIPTION**
 
-Builds up the cluster hierarchies that we use in Explorer on the cluster summary page. We gather the set of clusters and determine whether they belong in Single Cell, Single Nuc or Regional Transcriptomics via a view built on top of views.
+Builds up the cluster hierarchies that we use in Explorer on the cluster summary page. We gather the set of clusters and determine whether they belong in Single Cell, Single Nuc, Regional Transcriptomics, or Regional Proteomics via a view built on top of views.
 
 **Method in Query.java**
 

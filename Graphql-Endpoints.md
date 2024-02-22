@@ -11,7 +11,7 @@
 |[getRTGeneExpressionByTissue](#getrtgeneexpressionbytissue)| gets the necessary data for the Regional Proteomics data visualization across regions|
 |[getRPGeneExpressionByTissue]| |
 |[getRPGeneExpressionByTissueAndProtein]| |
-|[getRTGeneExpressionByStructure](#getrtgeneexpressionbystructure)| |
+|[getRTGeneExpressionByStructure](#getrtgeneexpressionbystructure)| Diffex results for regional transcriptomics|
 |[getRPGeneExpressionByStructure]| |
 |[getSummaryData](#getsummarydata)| |
 |[getDataTypeInformationByParticipant](#getdatatypeinformationbyparticipant)| |
@@ -314,15 +314,37 @@ We return a list of gene expression objects per disease type (aki, ckd, etc). Th
 
 ## getRTGeneExpressionByStructure
 **ENDPOINT DEFINITION:**
-getRTGeneExpressionByStructure(structure: String): [RTGeneExpression]
+
+getRTGeneExpressionByStructure(structure: String!): [RTGeneExpression]
 
 **INPUT**
 
+* structure: REQUIRED (cell structure)
+
 **OUTPUT**
+
+```
+type RTGeneExpression {
+    id: ID
+    geneSymbol: String
+    segment: String
+    segmentName: String
+    foldChange: Float
+    pVal: Float
+    stdDev: Float
+    pValLog10: Float
+    tissueType: String
+    sampleCount: Int
+}
+```
 
 **DESCRIPTION**
 
+Returns the diffex results for Regional Transcriptomics. Given a structure (cell/cluster) it will get all of the diffex results across all genes.
+
 **Method in Query.java**
+
+public List<? extends RTExpressionData> getRTGeneExpressionByStructure(String structure) throws Exception 
 
 ***
 

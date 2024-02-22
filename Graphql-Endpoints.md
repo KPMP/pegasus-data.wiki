@@ -1,25 +1,26 @@
 # Endpoints
-
-* [autocomplete](#autocomplete)  (Used for the gene and cell type searches)
-* [cellTypeHierarchy](#celltypehierarchy) (returns results for the Cell structure on Explorer home page)
-* [geneExpressionSummary](#geneexpressionsummary) (with gene symbol, gives table on sc/sn viz page, with cell type, gives diffex results)
-* [getClusterHieararchies](#getclusterhieararchies) (used to build up the cell type summary page results)
-* [getUmapPlotData](#getumapplotdata) 
-* [dataTypesForConcept](#datatypesforconcept)
-* [getDataTypeSummaryInformation]
-* [getRTGeneExpressionByTissue](#getrtgeneexpressionbytissue)
-* [getRPGeneExpressionByTissue]
-* [getRPGeneExpressionByTissueAndProtein]
-* [getRTGeneExpressionByStructure](#getrtgeneexpressionbystructure)
-* [getRPGeneExpressionByStructure]
-* [getSummaryData](#getsummarydata)
-* [getDataTypeInformationByParticipant](#getdatatypeinformationbyparticipant)
-* [getRepoDataTypeInformationByParticipant](#getrepodatatypeinformationbyparticipant)
-* [participantSummaryDataset](#participantsummarydataset)
-* [getTotalParticipantFilesCount](#gettotalparticipantfilescount)
-* [getTissueTypeSummaryData](#gettissuetypesummarydata)
-* [getAtlasSummaryRows](#getatlassummaryrows)
-* [getAtlasMessages]
+| Graphql endpoint | Description |
+|----------|----------|
+|[autocomplete](#autocomplete)| Used for the gene and cell type searches|
+|[cellTypeHierarchy](#celltypehierarchy)| returns results for the Cell structure on Explorer home page |
+|[geneExpressionSummary](#geneexpressionsummary)| with gene symbol, gives table on sc/sn viz page, with cell type, gives diffex results|
+|[getClusterHieararchies](#getclusterhieararchies)| used to build up the cell type summary page results|
+|[getUmapPlotData](#getumapplotdata)| |
+|[dataTypesForConcept](#datatypesforconcept)| |
+|[getDataTypeSummaryInformation]| |
+|[getRTGeneExpressionByTissue](#getrtgeneexpressionbytissue)| |
+|[getRPGeneExpressionByTissue]| |
+|[getRPGeneExpressionByTissueAndProtein]| |
+|[getRTGeneExpressionByStructure](#getrtgeneexpressionbystructure)| |
+|[getRPGeneExpressionByStructure]| |
+|[getSummaryData](#getsummarydata)| |
+|[getDataTypeInformationByParticipant](#getdatatypeinformationbyparticipant)| |
+|[getRepoDataTypeInformationByParticipant](#getrepodatatypeinformationbyparticipant)| |
+|[participantSummaryDataset](#participantsummarydataset)| |
+|[getTotalParticipantFilesCount](#gettotalparticipantfilescount)| |
+|[getTissueTypeSummaryData](#gettissuetypesummarydata)| |
+|[getAtlasSummaryRows](#getatlassummaryrows)| |
+|[getAtlasMessages]| |
 
 ***
 

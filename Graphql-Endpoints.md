@@ -5,10 +5,10 @@
 |[cellTypeHierarchy](#celltypehierarchy)| returns results for the Cell structure on Explorer home page |
 |[geneExpressionSummary](#geneexpressionsummary)| with gene symbol, gives table on sc/sn viz page, with cell type, gives diffex results|
 |[getClusterHieararchies](#getclusterhieararchies)| used to build up the cell type summary page results|
-|[getUmapPlotData](#getumapplotdata)| |
-|[dataTypesForConcept](#datatypesforconcept)| |
+|[getUmapPlotData](#getumapplotdata)| gets the points to display in the dynamic umap for the sc/sn viz pages|
+|[dataTypesForConcept] |
 |[getDataTypeSummaryInformation]| |
-|[getRTGeneExpressionByTissue](#getrtgeneexpressionbytissue)| |
+|[getRTGeneExpressionByTissue](#getrtgeneexpressionbytissue)| gets the necessary data for the Regional Proteomics data visualization across regions|
 |[getRPGeneExpressionByTissue]| |
 |[getRPGeneExpressionByTissueAndProtein]| |
 |[getRTGeneExpressionByStructure](#getrtgeneexpressionbystructure)| |

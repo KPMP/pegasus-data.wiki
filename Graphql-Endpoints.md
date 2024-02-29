@@ -448,6 +448,17 @@ getAtlasSummaryRows: AtlasRepoSummaryResult
 **INPUT**
 
 **OUTPUT**
+Returns 0 or more:
+```
+type AtlasRepoSummaryRow {
+  akiCount: Long
+  ckdCount: Long
+  hrtCount: Long
+  dmrCount: Long
+  omicsType: String
+  linkInformation: AtlasRepositoryLinkInformation
+}
+```
 
 **DESCRIPTION**
 

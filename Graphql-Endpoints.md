@@ -448,8 +448,13 @@ getAtlasSummaryRows: AtlasRepoSummaryResult
 **INPUT**
 
 **OUTPUT**
-Returns 0 or more:
+
 ```
+type AtlasRepoSummaryResult {
+  totalFiles: Int
+  summaryRows: [AtlasRepoSummaryRow]
+}
+
 type AtlasRepoSummaryRow {
   akiCount: Long
   ckdCount: Long

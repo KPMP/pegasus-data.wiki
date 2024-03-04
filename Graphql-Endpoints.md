@@ -447,6 +447,8 @@ getAtlasSummaryRows: AtlasRepoSummaryResult
 
 **INPUT**
 
+No input
+
 **OUTPUT**
 
 ```
@@ -467,7 +469,12 @@ type AtlasRepoSummaryRow {
 
 **DESCRIPTION**
 
+Returns the file counts per tissue type for each -omics type.
+
 **Method in Query.java**
+```
+public AtlasRepoSummaryResult getAtlasSummaryRows() throws Exception
+```
 
 ***
 

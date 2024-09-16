@@ -14,7 +14,7 @@
 |[getRTGeneExpressionByStructure](#getrtgeneexpressionbystructure)| Diffex results for regional transcriptomics| Explorer |
 |[getRPGeneExpressionByStructure]| | |
 |[getSummaryData](#getsummarydata)| | |
-|[getDataTypeInformationByParticipant](#getdatatypeinformationbyparticipant)| | Spatial Viewer |
+|[getDataTypeInformationByParticipant](#getdatatypeinformationbyparticipant)| Returns the "Counts By Experimental Strategy" section of the SV Participant report | Spatial Viewer |
 |[getRepoDataTypeInformationByParticipant](#getrepodatatypeinformationbyparticipant)| | Repository |
 |[participantSummaryDataset](#participantsummarydataset)| | Repository, Spatial Viewer |
 |[getTotalParticipantFilesCount](#gettotalparticipantfilescount)| | |

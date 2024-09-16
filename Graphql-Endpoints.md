@@ -11,7 +11,7 @@
 |[getRTGeneExpressionByTissue](#getrtgeneexpressionbytissue)| gets the necessary data for the Regional Proteomics data visualization across regions| Explorer |
 |[getRPGeneExpressionByTissue]| | |
 |[getRPGeneExpressionByTissueAndProtein]| | |
-|[getRTGeneExpressionByStructure](#getrtgeneexpressionbystructure)| Diffex results for regional transcriptomics| |
+|[getRTGeneExpressionByStructure](#getrtgeneexpressionbystructure)| Diffex results for regional transcriptomics| Explorer |
 |[getRPGeneExpressionByStructure]| | |
 |[getSummaryData](#getsummarydata)| | |
 |[getDataTypeInformationByParticipant](#getdatatypeinformationbyparticipant)| | |

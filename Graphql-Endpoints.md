@@ -6,8 +6,8 @@
 |[geneExpressionSummary](#geneexpressionsummary)| with gene symbol, gives table on sc/sn viz page, with cell type, gives diffex results|
 |[getClusterHieararchies](#getclusterhieararchies)| used to build up the cell type summary page results|
 |[getUmapPlotData](#getumapplotdata)| gets the points to display in the dynamic umap for the sc/sn viz pages|
-|[dataTypesForConcept] |
-|[getDataTypeSummaryInformation]| |
+|[dataTypesForConcept] | Used to determine which datasets are avaiable based on gene or cluster selected |
+|[getDataTypeSummaryInformation]| Given a gene, will give back the datasets reading this gene and participant counts for the summary pages |
 |[getRTGeneExpressionByTissue](#getrtgeneexpressionbytissue)| gets the necessary data for the Regional Proteomics data visualization across regions|
 |[getRPGeneExpressionByTissue]| |
 |[getRPGeneExpressionByTissueAndProtein]| |

@@ -1,26 +1,26 @@
 # Endpoints
-| Graphql endpoint | Description |
-|----------|----------|
-|[autocomplete](#autocomplete)| Used for the gene and cell type searches|
-|[cellTypeHierarchy](#celltypehierarchy)| returns results for the Cell structure on Explorer home page |
-|[geneExpressionSummary](#geneexpressionsummary)| with gene symbol, gives table on sc/sn viz page, with cell type, gives diffex results|
-|[getClusterHieararchies](#getclusterhieararchies)| used to build up the cell type summary page results|
-|[getUmapPlotData](#getumapplotdata)| gets the points to display in the dynamic umap for the sc/sn viz pages|
-|[dataTypesForConcept] | Used to determine which datasets are avaiable based on gene or cluster selected |
-|[getDataTypeSummaryInformation]| Given a gene, will give back the datasets reading this gene and participant counts for the summary pages |
-|[getRTGeneExpressionByTissue](#getrtgeneexpressionbytissue)| gets the necessary data for the Regional Proteomics data visualization across regions|
-|[getRPGeneExpressionByTissue]| |
-|[getRPGeneExpressionByTissueAndProtein]| |
-|[getRTGeneExpressionByStructure](#getrtgeneexpressionbystructure)| Diffex results for regional transcriptomics|
-|[getRPGeneExpressionByStructure]| |
-|[getSummaryData](#getsummarydata)| |
-|[getDataTypeInformationByParticipant](#getdatatypeinformationbyparticipant)| |
-|[getRepoDataTypeInformationByParticipant](#getrepodatatypeinformationbyparticipant)| |
-|[participantSummaryDataset](#participantsummarydataset)| |
-|[getTotalParticipantFilesCount](#gettotalparticipantfilescount)| |
-|[getTissueTypeSummaryData](#gettissuetypesummarydata)| |
-|[getAtlasSummaryRows](#getatlassummaryrows)| |
-|[getAtlasMessages]| |
+| Graphql endpoint | Description | Application |
+|----------|----------|----------|
+|[autocomplete](#autocomplete)| Used for the gene and cell type searches| Explorer |
+|[cellTypeHierarchy](#celltypehierarchy)| returns results for the Cell structure on Explorer home page | Explorer |
+|[geneExpressionSummary](#geneexpressionsummary)| with gene symbol, gives table on sc/sn viz page, with cell type, gives diffex results| Explorer |
+|[getClusterHieararchies](#getclusterhieararchies)| used to build up the cell type summary page results| Explorer |
+|[getUmapPlotData](#getumapplotdata)| gets the points to display in the dynamic umap for the sc/sn viz pages| Explorer |
+|[dataTypesForConcept] | Used to determine which datasets are avaiable based on gene or cluster selected | Explorer |
+|[getDataTypeSummaryInformation]| Given a gene, will give back the datasets reading this gene and participant counts for the summary pages | Explorer |
+|[getRTGeneExpressionByTissue](#getrtgeneexpressionbytissue)| gets the necessary data for the Regional Proteomics data visualization across regions| Explorer |
+|[getRPGeneExpressionByTissue]| | |
+|[getRPGeneExpressionByTissueAndProtein]| | |
+|[getRTGeneExpressionByStructure](#getrtgeneexpressionbystructure)| Diffex results for regional transcriptomics| |
+|[getRPGeneExpressionByStructure]| | |
+|[getSummaryData](#getsummarydata)| | |
+|[getDataTypeInformationByParticipant](#getdatatypeinformationbyparticipant)| | |
+|[getRepoDataTypeInformationByParticipant](#getrepodatatypeinformationbyparticipant)| | |
+|[participantSummaryDataset](#participantsummarydataset)| | |
+|[getTotalParticipantFilesCount](#gettotalparticipantfilescount)| | |
+|[getTissueTypeSummaryData](#gettissuetypesummarydata)| | |
+|[getAtlasSummaryRows](#getatlassummaryrows)| | Atlas |
+|[getAtlasMessages]| | Atlas, Explorer, Spatial Viewer |
 
 ***
 

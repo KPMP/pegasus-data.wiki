@@ -14,13 +14,13 @@
 |[getRTGeneExpressionByStructure](#getrtgeneexpressionbystructure)| Diffex results for regional transcriptomics| Explorer |
 |[getRPGeneExpressionByStructure]| | |
 |[getSummaryData](#getsummarydata)| | |
-|[getDataTypeInformationByParticipant](#getdatatypeinformationbyparticipant)| | |
-|[getRepoDataTypeInformationByParticipant](#getrepodatatypeinformationbyparticipant)| | |
-|[participantSummaryDataset](#participantsummarydataset)| | |
+|[getDataTypeInformationByParticipant](#getdatatypeinformationbyparticipant)| | Spatial Viewer |
+|[getRepoDataTypeInformationByParticipant](#getrepodatatypeinformationbyparticipant)| | Repository |
+|[participantSummaryDataset](#participantsummarydataset)| | Repository, Spatial Viewer |
 |[getTotalParticipantFilesCount](#gettotalparticipantfilescount)| | |
 |[getTissueTypeSummaryData](#gettissuetypesummarydata)| | |
-|[getAtlasSummaryRows](#getatlassummaryrows)| | Atlas |
-|[getAtlasMessages]| | Atlas, Explorer, Spatial Viewer |
+|[getAtlasSummaryRows](#getatlassummaryrows)| | Atlas Home |
+|[getAtlasMessages]| | Atlas Home, Explorer, Spatial Viewer, Repository |
 
 ***
 

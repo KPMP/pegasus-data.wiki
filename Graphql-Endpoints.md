@@ -17,7 +17,7 @@
 |[getDataTypeInformationByParticipant](#getdatatypeinformationbyparticipant)| Returns the "Counts By Experimental Strategy" section of the SV Participant report | Spatial Viewer |
 |[getRepoDataTypeInformationByParticipant](#getrepodatatypeinformationbyparticipant)| Returns the 'Counts By Experimental Strategy' section of the SV Participant report | Spatial Viewer |
 |[participantSummaryDataset](#participantsummarydataset)| Returns the 'Participant Summary' portion of the Participant reports | Repository, Spatial Viewer |
-|[getTotalParticipantFilesCount](#gettotalparticipantfilescount)| | |
+|[getTotalParticipantFilesCount](#gettotalparticipantfilescount)| Returns the total files for the participant on the Participant report | Repository |
 |[getTissueTypeSummaryData](#gettissuetypesummarydata)| | |
 |[getAtlasSummaryRows](#getatlassummaryrows)| | Atlas Home |
 |[getAtlasMessages]| | Atlas Home, Explorer, Spatial Viewer, Repository |

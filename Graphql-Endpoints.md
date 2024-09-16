@@ -15,7 +15,7 @@
 |[getRPGeneExpressionByStructure]| | |
 |[getSummaryData](#getsummarydata)| | |
 |[getDataTypeInformationByParticipant](#getdatatypeinformationbyparticipant)| Returns the "Counts By Experimental Strategy" section of the SV Participant report | Spatial Viewer |
-|[getRepoDataTypeInformationByParticipant](#getrepodatatypeinformationbyparticipant)| | Repository |
+|[getRepoDataTypeInformationByParticipant](#getrepodatatypeinformationbyparticipant)| Returns the 'Counts By Experimental Strategy' section of the SV Participant report | Spatial Viewer |
 |[participantSummaryDataset](#participantsummarydataset)| | Repository, Spatial Viewer |
 |[getTotalParticipantFilesCount](#gettotalparticipantfilescount)| | |
 |[getTissueTypeSummaryData](#gettissuetypesummarydata)| | |
